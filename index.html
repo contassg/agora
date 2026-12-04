@@ -1,118 +1,196 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atendimento Rápido</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f5f5f5;
-            color: #222;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 420px;
-            background: white;
-            padding: 35px 25px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-
-        .logo {
-            width: 70px;
-            height: 70px;
-            background: #16a34a;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 30px;
-        }
-
-        h1 {
-            color: #15803d;
-            margin-bottom: 10px;
-        }
-
-        p {
-            color: #666;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            margin-top: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            background: #16a34a;
-            color: white;
-            transition: 0.2s;
-        }
-
-        .btn:hover {
-            background: #15803d;
-            transform: translateY(-2px);
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 13px;
-            color: #888;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loja online com utilidades para casa, cozinha, tecnologia e muito mais.">
+  <title>Vitrine Mix | Sua loja online</title>
+  <style>
+    :root {
+      --primary: #ee4d2d;
+      --primary-dark: #d83d20;
+      --ink: #292929;
+      --muted: #777;
+      --bg: #f5f5f5;
+      --white: #fff;
+      --line: #eee;
+      --shadow: 0 5px 18px rgba(0,0,0,.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); }
+    .top-strip { background: #d83d20; color: #fff; font-size: 12px; padding: 8px 5%; text-align: center; letter-spacing: .2px; }
+    header { background: linear-gradient(110deg, #f65a35, #ee4d2d); color: white; }
+    .header-inner { max-width: 1200px; margin: auto; padding: 22px 22px 25px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 14px; background: #fff; color: var(--primary); font-size: 25px; font-weight: 900; box-shadow: 0 3px 10px #a82e1b55; }
+    .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -.8px; }
+    .brand-sub { font-size: 12px; opacity: .9; margin-top: 3px; }
+    .header-note { font-size: 13px; text-align: right; line-height: 1.6; opacity: .95; }
+    .hero { max-width: 1200px; margin: 18px auto 0; padding: 0 22px 26px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px; }
+    .hero-main { min-height: 190px; border-radius: 18px; padding: 28px 32px; color: #fff; background: linear-gradient(115deg, #a82e1b 0%, #ee4d2d 65%, #ff8b57 100%); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative; }
+    .hero-main:after { content: "✦"; position: absolute; right: 42px; top: 2px; font-size: 150px; color: #ffffff20; transform: rotate(15deg); }
+    .hero-kicker { font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; opacity: .9; }
+    .hero h1 { font-size: clamp(27px, 4vw, 43px); line-height: 1.08; margin: 10px 0; max-width: 580px; position: relative; z-index: 1; }
+    .hero p { margin: 0; font-size: 14px; opacity: .95; position: relative; z-index: 1; }
+    .hero-side { background: #fff4ed; color: #79301f; border-radius: 18px; padding: 25px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-side .big { font-size: 35px; font-weight: 900; color: var(--primary); }
+    .hero-side strong { font-size: 17px; margin: 6px 0; }
+    .hero-side span { font-size: 13px; line-height: 1.5; color: #825d52; }
+    main { max-width: 1200px; margin: 0 auto; padding: 0 22px 42px; }
+    .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 28px; }
+    .benefit { background: #fff; padding: 15px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .benefit .ico { font-size: 23px; }
+    .benefit strong { display: block; font-size: 12px; }
+    .benefit small { color: var(--muted); font-size: 11px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin: 28px 0 16px; gap: 12px; }
+    .section-head h2 { font-size: 22px; margin: 0; }
+    .section-head p { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+    .section-tag { color: var(--primary); font-size: 12px; font-weight: 700; }
+    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .category { background: #fff; border-radius: 13px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow); }
+    .category .emoji { font-size: 30px; display: block; margin-bottom: 8px; }
+    .category strong { font-size: 12px; }
+    .products { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+    .product { background: #fff; border-radius: 13px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; min-width: 0; }
+    .product:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #00000012; }
+    .product-art { height: 145px; display: grid; place-items: center; position: relative; background: linear-gradient(145deg, #fff5ef, #f8e7df); font-size: 66px; }
+    .product-art.alt { background: linear-gradient(145deg, #f0f5ff, #e3eaf9); }
+    .product-art.green { background: linear-gradient(145deg, #eff8f0, #dcefe0); }
+    .product-art.yellow { background: linear-gradient(145deg, #fff8e8, #f8edcf); }
+    .discount { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #fff; border-radius: 4px; padding: 4px 6px; font-size: 10px; font-weight: 700; }
+    .product-info { padding: 12px; }
+    .product-name { font-size: 13px; line-height: 1.35; min-height: 35px; margin: 0 0 9px; }
+    .price-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .price { color: var(--primary); font-size: 19px; font-weight: 800; }
+    .old-price { color: #aaa; font-size: 11px; text-decoration: line-through; }
+    .product-meta { display: flex; justify-content: space-between; color: #999; font-size: 10px; margin-top: 9px; border-top: 1px solid var(--line); padding-top: 8px; }
+    .rating { color: #e7a42b; }
+    .promo-band { margin: 30px 0; border-radius: 15px; padding: 22px 26px; color: #fff; background: linear-gradient(100deg, #292d42, #515a79); display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .promo-band strong { font-size: 20px; display: block; margin-bottom: 5px; }
+    .promo-band span { font-size: 12px; opacity: .85; }
+    .promo-icon { font-size: 42px; }
+    footer { background: #252525; color: #fff; }
+    .footer-inner { max-width: 1200px; margin: auto; padding: 30px 22px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 25px; }
+    footer h3 { margin: 0 0 10px; font-size: 16px; }
+    footer p { color: #c9c9c9; font-size: 12px; line-height: 1.7; margin: 4px 0; }
+    .footer-brand { font-size: 21px; font-weight: 800; }
+    .copyright { border-top: 1px solid #414141; padding: 13px 20px; text-align: center; color: #aaa; font-size: 11px; }
+    @media (max-width: 900px) {
+      .products { grid-template-columns: repeat(3, 1fr); }
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 17px 16px 20px; }
+      .brand-name { font-size: 22px; }
+      .header-note { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 0 16px 20px; }
+      .hero-main { min-height: 175px; padding: 23px; }
+      .hero-side { min-height: 110px; }
+      main { padding: 0 14px 30px; }
+      .benefits { gap: 8px; }
+      .benefit { padding: 12px 8px; }
+      .products { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-art { height: 125px; font-size: 57px; }
+      .product-info { padding: 10px; }
+      .price { font-size: 17px; }
+      .section-head h2 { font-size: 19px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 17px; padding: 25px 18px; }
+      .promo-band { padding: 18px; }
+      .promo-band strong { font-size: 17px; }
+    }
+  </style>
 </head>
-
 <body>
-
-    <div class="container">
-
-        <div class="logo">✓</div>
-
-        <h1>Atendimento Rápido</h1>
-
-        <p>
-            Olá! Estamos prontos para atender você.
-            Clique em uma das opções abaixo para falar conosco pelo WhatsApp.
-        </p>
-
-        <a class="btn" href="https://wa.me/5511967450723" target="_blank">
-            💬 Atendimento pelo WhatsApp
-        </a>
-
-        <a class="btn" href="https://wa.me/5511967450723" target="_blank">
-            📞 Falar com um atendente
-        </a>
-
-        <a class="btn" href="https://wa.me/5511967450723" target="_blank">
-            🟢 Solicitar atendimento
-        </a>
-
-        <div class="footer">
-            Atendimento online
+  <div class="top-strip">OFERTAS ESPECIAIS • VARIEDADE • QUALIDADE PARA O SEU DIA A DIA</div>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div>
+            <div class="brand-name">VITRINE MIX</div>
+            <div class="brand-sub">Tudo o que você procura em um só lugar</div>
+          </div>
         </div>
-
+        <div class="header-note">Sua casa, seu estilo, suas escolhas.<br>Uma vitrine cheia de novidades!</div>
+      </div>
     </div>
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-kicker">Bem-vindo à Vitrine Mix</div>
+        <h1>Encontre seus favoritos<br>com ofertas incríveis!</h1>
+        <p>Utilidades, decoração, tecnologia e muito mais para você.</p>
+      </div>
+      <div class="hero-side">
+        <div class="big">✨ Novidades</div>
+        <strong>Uma loja cheia de possibilidades</strong>
+        <span>Confira nossa seleção de produtos para deixar sua rotina mais prática e sua casa ainda mais bonita.</span>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="benefits" aria-label="Vantagens da loja">
+      <div class="benefit"><span class="ico">🏷️</span><div><strong>Ofertas especiais</strong><small>Preços para aproveitar</small></div></div>
+      <div class="benefit"><span class="ico">🛍️</span><div><strong>Grande variedade</strong><small>Produtos para todos</small></div></div>
+      <div class="benefit"><span class="ico">💎</span><div><strong>Estilo e qualidade</strong><small>Escolhas para seu dia</small></div></div>
+      <div class="benefit"><span class="ico">📦</span><div><strong>Novidades sempre</strong><small>Descubra algo novo</small></div></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>Explore nossas categorias</h2><p>Uma seleção especial para facilitar suas escolhas</p></div><span class="section-tag">VITRINE MIX</span></div>
+      <div class="category-grid">
+        <div class="category"><span class="emoji">🍷</span><strong>Taças e copos</strong></div>
+        <div class="category"><span class="emoji">🍽️</span><strong>Pratos e louças</strong></div>
+        <div class="category"><span class="emoji">🍳</span><strong>Panelas e cozinha</strong></div>
+        <div class="category"><span class="emoji">🌀</span><strong>Eletrodomésticos</strong></div>
+        <div class="category"><span class="emoji">🎮</span><strong>Games e informática</strong></div>
+        <div class="category"><span class="emoji">📱</span><strong>Acessórios mobile</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>Mais procurados</h2><p>Produtos que combinam praticidade, beleza e conforto</p></div><span class="section-tag">DESTAQUES</span></div>
+      <div class="products">
+        <article class="product"><div class="product-art"><span class="discount">-20%</span>🍷</div><div class="product-info"><p class="product-name">Jogo de taças de vidro — 6 peças</p><div class="price-line"><span class="price">R$ 79,90</span><span class="old-price">R$ 99,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Mais vendido</span></div></div></article>
+        <article class="product"><div class="product-art alt"><span class="discount">OFERTA</span>🥛</div><div class="product-info"><p class="product-name">Kit de copos modernos — 6 unidades</p><div class="price-line"><span class="price">R$ 39,90</span><span class="old-price">R$ 49,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Destaque</span></div></div></article>
+        <article class="product"><div class="product-art yellow">🍽️</div><div class="product-info"><p class="product-name">Aparelho de jantar decorado — 16 peças</p><div class="price-line"><span class="price">R$ 129,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Novidade</span></div></div></article>
+        <article class="product"><div class="product-art green"><span class="discount">-15%</span>🍳</div><div class="product-info"><p class="product-name">Jogo de panelas antiaderente — 5 peças</p><div class="price-line"><span class="price">R$ 189,90</span><span class="old-price">R$ 219,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Favorito</span></div></div></article>
+        <article class="product"><div class="product-art alt">🌀</div><div class="product-info"><p class="product-name">Ventilador de mesa compacto</p><div class="price-line"><span class="price">R$ 89,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Praticidade</span></div></div></article>
+        <article class="product"><div class="product-art"><span class="discount">-10%</span>🖥️</div><div class="product-info"><p class="product-name">Mesa gamer com design moderno</p><div class="price-line"><span class="price">R$ 349,90</span><span class="old-price">R$ 389,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Top escolha</span></div></div></article>
+        <article class="product"><div class="product-art alt">⌨️</div><div class="product-info"><p class="product-name">Teclado gamer com iluminação LED</p><div class="price-line"><span class="price">R$ 99,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Em alta</span></div></div></article>
+        <article class="product"><div class="product-art green">📱</div><div class="product-info"><p class="product-name">Capa protetora para celular</p><div class="price-line"><span class="price">R$ 24,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Essencial</span></div></div></article>
+        <article class="product"><div class="product-art yellow">🎧</div><div class="product-info"><p class="product-name">Fone de ouvido Bluetooth sem fio</p><div class="price-line"><span class="price">R$ 69,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Novidade</span></div></div></article>
+        <article class="product"><div class="product-art alt">⌚</div><div class="product-info"><p class="product-name">Relógio digital esportivo</p><div class="price-line"><span class="price">R$ 59,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Estilo</span></div></div></article>
+        <article class="product"><div class="product-art green">🥘</div><div class="product-info"><p class="product-name">Panela de pressão prática e resistente</p><div class="price-line"><span class="price">R$ 119,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Cozinha</span></div></div></article>
+        <article class="product"><div class="product-art">☕</div><div class="product-info"><p class="product-name">Canecas de cerâmica — conjunto com 4</p><div class="price-line"><span class="price">R$ 44,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Presenteável</span></div></div></article>
+        <article class="product"><div class="product-art yellow">🧺</div><div class="product-info"><p class="product-name">Cesto organizador multiuso</p><div class="price-line"><span class="price">R$ 34,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Organização</span></div></div></article>
+        <article class="product"><div class="product-art alt">💡</div><div class="product-info"><p class="product-name">Luminária LED de mesa</p><div class="price-line"><span class="price">R$ 49,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Decoração</span></div></div></article>
+        <article class="product"><div class="product-art green">🔌</div><div class="product-info"><p class="product-name">Carregador rápido USB para celular</p><div class="price-line"><span class="price">R$ 39,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Utilidade</span></div></div></article>
+        <article class="product"><div class="product-art">🛏️</div><div class="product-info"><p class="product-name">Jogo de cama casal macio</p><div class="price-line"><span class="price">R$ 89,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Conforto</span></div></div></article>
+        <article class="product"><div class="product-art alt">🔊</div><div class="product-info"><p class="product-name">Caixa de som portátil Bluetooth</p><div class="price-line"><span class="price">R$ 74,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Som e lazer</span></div></div></article>
+        <article class="product"><div class="product-art yellow">🥤</div><div class="product-info"><p class="product-name">Garrafa térmica inox — 500 ml</p><div class="price-line"><span class="price">R$ 54,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Dia a dia</span></div></div></article>
+        <article class="product"><div class="product-art green">🧹</div><div class="product-info"><p class="product-name">Kit de limpeza para casa</p><div class="price-line"><span class="price">R$ 42,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Prático</span></div></div></article>
+        <article class="product"><div class="product-art">🎒</div><div class="product-info"><p class="product-name">Mochila casual para trabalho e estudo</p><div class="price-line"><span class="price">R$ 79,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Versátil</span></div></div></article>
+      </div>
+    </section>
+
+    <div class="promo-band">
+      <div><strong>Deixe sua casa e sua rotina ainda melhores!</strong><span>Na Vitrine Mix você encontra variedade para todos os momentos.</span></div>
+      <div class="promo-icon">🛍️✨</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="footer-brand">VITRINE MIX</div><p>Sua loja de variedades. Produtos para casa, cozinha, tecnologia, organização e muito mais.</p></div>
+      <div><h3>Contato</h3><p>Telefone / WhatsApp: <strong>(11) 92008-0727</strong></p><p>Entre em contato para consultar produtos e disponibilidade.</p></div>
+      <div><h3>Endereço</h3><p>Rua Esperantinópolis, 100</p><p>Será um prazer atender você!</p></div>
+    </div>
+    <div class="copyright">© 2026 Vitrine Mix. Todos os direitos reservados.</div>
+  </footer>
 </body>
 </html>
