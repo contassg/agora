@@ -3,194 +3,311 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Loja online com utilidades para casa, cozinha, tecnologia e muito mais.">
-  <title>Vitrine Mix | Sua loja online</title>
+  <meta name="description" content="Central de suporte e atendimento. Orientação, acompanhamento e auxílio para sua solicitação.">
+  <title>Central de Suporte | Atendimento</title>
   <style>
     :root {
-      --primary: #ee4d2d;
-      --primary-dark: #d83d20;
-      --ink: #292929;
-      --muted: #777;
-      --bg: #f5f5f5;
+      --navy: #183b5b;
+      --blue: #28618f;
+      --blue-soft: #eaf2f8;
+      --ink: #243447;
+      --muted: #667789;
+      --line: #e3eaf0;
+      --page: #f5f8fb;
       --white: #fff;
-      --line: #eee;
-      --shadow: 0 5px 18px rgba(0,0,0,.06);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); }
-    .top-strip { background: #d83d20; color: #fff; font-size: 12px; padding: 8px 5%; text-align: center; letter-spacing: .2px; }
-    header { background: linear-gradient(110deg, #f65a35, #ee4d2d); color: white; }
-    .header-inner { max-width: 1200px; margin: auto; padding: 22px 22px 25px; }
-    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 14px; background: #fff; color: var(--primary); font-size: 25px; font-weight: 900; box-shadow: 0 3px 10px #a82e1b55; }
-    .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -.8px; }
-    .brand-sub { font-size: 12px; opacity: .9; margin-top: 3px; }
-    .header-note { font-size: 13px; text-align: right; line-height: 1.6; opacity: .95; }
-    .hero { max-width: 1200px; margin: 18px auto 0; padding: 0 22px 26px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 18px; }
-    .hero-main { min-height: 190px; border-radius: 18px; padding: 28px 32px; color: #fff; background: linear-gradient(115deg, #a82e1b 0%, #ee4d2d 65%, #ff8b57 100%); display: flex; flex-direction: column; justify-content: center; overflow: hidden; position: relative; }
-    .hero-main:after { content: "✦"; position: absolute; right: 42px; top: 2px; font-size: 150px; color: #ffffff20; transform: rotate(15deg); }
-    .hero-kicker { font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; opacity: .9; }
-    .hero h1 { font-size: clamp(27px, 4vw, 43px); line-height: 1.08; margin: 10px 0; max-width: 580px; position: relative; z-index: 1; }
-    .hero p { margin: 0; font-size: 14px; opacity: .95; position: relative; z-index: 1; }
-    .hero-side { background: #fff4ed; color: #79301f; border-radius: 18px; padding: 25px; display: flex; flex-direction: column; justify-content: center; }
-    .hero-side .big { font-size: 35px; font-weight: 900; color: var(--primary); }
-    .hero-side strong { font-size: 17px; margin: 6px 0; }
-    .hero-side span { font-size: 13px; line-height: 1.5; color: #825d52; }
-    main { max-width: 1200px; margin: 0 auto; padding: 0 22px 42px; }
-    .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 28px; }
-    .benefit { background: #fff; padding: 15px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); }
-    .benefit .ico { font-size: 23px; }
-    .benefit strong { display: block; font-size: 12px; }
-    .benefit small { color: var(--muted); font-size: 11px; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; margin: 28px 0 16px; gap: 12px; }
-    .section-head h2 { font-size: 22px; margin: 0; }
-    .section-head p { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
-    .section-tag { color: var(--primary); font-size: 12px; font-weight: 700; }
-    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-    .category { background: #fff; border-radius: 13px; padding: 16px 8px; text-align: center; box-shadow: var(--shadow); }
-    .category .emoji { font-size: 30px; display: block; margin-bottom: 8px; }
-    .category strong { font-size: 12px; }
-    .products { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
-    .product { background: #fff; border-radius: 13px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; min-width: 0; }
-    .product:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #00000012; }
-    .product-art { height: 145px; display: grid; place-items: center; position: relative; background: linear-gradient(145deg, #fff5ef, #f8e7df); font-size: 66px; }
-    .product-art.alt { background: linear-gradient(145deg, #f0f5ff, #e3eaf9); }
-    .product-art.green { background: linear-gradient(145deg, #eff8f0, #dcefe0); }
-    .product-art.yellow { background: linear-gradient(145deg, #fff8e8, #f8edcf); }
-    .discount { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #fff; border-radius: 4px; padding: 4px 6px; font-size: 10px; font-weight: 700; }
-    .product-info { padding: 12px; }
-    .product-name { font-size: 13px; line-height: 1.35; min-height: 35px; margin: 0 0 9px; }
-    .price-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    .price { color: var(--primary); font-size: 19px; font-weight: 800; }
-    .old-price { color: #aaa; font-size: 11px; text-decoration: line-through; }
-    .product-meta { display: flex; justify-content: space-between; color: #999; font-size: 10px; margin-top: 9px; border-top: 1px solid var(--line); padding-top: 8px; }
-    .rating { color: #e7a42b; }
-    .promo-band { margin: 30px 0; border-radius: 15px; padding: 22px 26px; color: #fff; background: linear-gradient(100deg, #292d42, #515a79); display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-    .promo-band strong { font-size: 20px; display: block; margin-bottom: 5px; }
-    .promo-band span { font-size: 12px; opacity: .85; }
-    .promo-icon { font-size: 42px; }
-    footer { background: #252525; color: #fff; }
-    .footer-inner { max-width: 1200px; margin: auto; padding: 30px 22px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 25px; }
-    footer h3 { margin: 0 0 10px; font-size: 16px; }
-    footer p { color: #c9c9c9; font-size: 12px; line-height: 1.7; margin: 4px 0; }
-    .footer-brand { font-size: 21px; font-weight: 800; }
-    .copyright { border-top: 1px solid #414141; padding: 13px 20px; text-align: center; color: #aaa; font-size: 11px; }
-    @media (max-width: 900px) {
-      .products { grid-template-columns: repeat(3, 1fr); }
-      .category-grid { grid-template-columns: repeat(3, 1fr); }
-      .benefits { grid-template-columns: repeat(2, 1fr); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.65;
     }
-    @media (max-width: 600px) {
-      .header-inner { padding: 17px 16px 20px; }
-      .brand-name { font-size: 22px; }
-      .header-note { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 0 16px 20px; }
-      .hero-main { min-height: 175px; padding: 23px; }
-      .hero-side { min-height: 110px; }
-      main { padding: 0 14px 30px; }
-      .benefits { gap: 8px; }
-      .benefit { padding: 12px 8px; }
-      .products { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .product-art { height: 125px; font-size: 57px; }
-      .product-info { padding: 10px; }
-      .price { font-size: 17px; }
-      .section-head h2 { font-size: 19px; }
-      .footer-inner { grid-template-columns: 1fr; gap: 17px; padding: 25px 18px; }
-      .promo-band { padding: 18px; }
-      .promo-band strong { font-size: 17px; }
+    a { color: inherit; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: .1px;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: white; background: var(--navy); border-radius: 9px;
+      font-size: 18px; font-weight: 700;
+    }
+    .nav-note { color: var(--muted); font-size: 13px; }
+    .hero {
+      padding: 76px 0 66px;
+      background: linear-gradient(135deg, #edf4f9 0%, #f8fafc 72%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-content { max-width: 790px; text-align: center; margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 13px; color: var(--blue); font-size: 12px;
+      font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 auto 18px; max-width: 720px; color: var(--navy);
+      font-size: clamp(34px, 5vw, 49px); line-height: 1.13; letter-spacing: -1.2px;
+    }
+    .hero p.lead { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 49px; padding: 0 24px; border-radius: 7px;
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--blue); }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-outline { color: var(--navy); background: white; border: 1px solid #cbd8e3; }
+    .btn-outline:hover { background: #f4f8fb; }
+    .trust-line { margin-top: 22px; color: #758596; font-size: 12px; }
+    section.content-section { padding: 67px 0; }
+    .section-heading { max-width: 690px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 0 0 10px; color: var(--navy); font-size: clamp(25px, 3vw, 32px); line-height: 1.25; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      padding: 25px; background: white; border: 1px solid var(--line);
+      border-radius: 11px; box-shadow: 0 5px 18px rgba(24, 59, 91, .035);
+    }
+    .icon-box {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      margin-bottom: 17px; color: var(--blue); background: var(--blue-soft);
+      border-radius: 9px; font-size: 19px; font-weight: 700;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .soft-section { background: #edf3f8; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .step { display: flex; gap: 15px; align-items: flex-start; }
+    .step-number {
+      flex: 0 0 36px; height: 36px; display: grid; place-items: center;
+      color: white; background: var(--blue); border-radius: 50%; font-weight: 700; font-size: 14px;
+    }
+    .step h3 { margin: 2px 0 6px; color: var(--navy); font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center;
+    }
+    .split h2 { margin: 0 0 13px; color: var(--navy); font-size: 30px; line-height: 1.2; }
+    .split p { color: var(--muted); font-size: 15px; }
+    .check-list { list-style: none; padding: 0; margin: 20px 0 0; }
+    .check-list li { position: relative; padding: 8px 0 8px 28px; color: #526579; font-size: 14px; }
+    .check-list li::before {
+      content: "✓"; position: absolute; left: 0; top: 8px; color: var(--blue); font-weight: 800;
+    }
+    .support-panel {
+      padding: 30px; background: white; border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .support-panel h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
+    .support-panel p { margin: 0; color: var(--muted); font-size: 14px; }
+    .faq { max-width: 820px; margin: 0 auto; }
+    details { padding: 18px 20px; background: white; border: 1px solid var(--line); border-radius: 9px; }
+    details + details { margin-top: 11px; }
+    summary { cursor: pointer; color: var(--navy); font-weight: 700; font-size: 14px; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .final-cta {
+      padding: 43px 28px; text-align: center; color: white;
+      background: var(--navy); border-radius: 13px;
+    }
+    .final-cta h2 { margin: 0 0 10px; font-size: 27px; }
+    .final-cta p { max-width: 620px; margin: 0 auto; color: #d5e0e9; font-size: 14px; }
+    .final-cta .btn { margin-top: 22px; color: var(--navy); background: white; }
+    footer { padding: 27px 0; background: white; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; color: #7b8997; font-size: 12px; }
+    .whatsapp-float {
+      position: fixed; right: 23px; bottom: 23px; z-index: 20;
+      width: 60px; height: 60px; display: grid; place-items: center;
+      color: white; background: #20bd5a; border-radius: 50%;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2); text-decoration: none;
+      transition: transform .2s ease;
+    }
+    .whatsapp-float:hover { transform: scale(1.07); }
+    .whatsapp-float svg { width: 29px; height: 29px; fill: currentColor; }
+    @media (max-width: 760px) {
+      .cards, .steps { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; gap: 25px; }
+      .hero { padding: 58px 0 52px; }
+      section.content-section { padding: 52px 0; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .nav-note { display: none; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .hero p.lead { font-size: 15px; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 56px; height: 56px; }
     }
   </style>
 </head>
 <body>
-  <div class="top-strip">OFERTAS ESPECIAIS • VARIEDADE • QUALIDADE PARA O SEU DIA A DIA</div>
   <header>
-    <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand">
-          <div class="brand-mark">V</div>
-          <div>
-            <div class="brand-name">VITRINE MIX</div>
-            <div class="brand-sub">Tudo o que você procura em um só lugar</div>
-          </div>
-        </div>
-        <div class="header-note">Sua casa, seu estilo, suas escolhas.<br>Uma vitrine cheia de novidades!</div>
-      </div>
-    </div>
-    <div class="hero">
-      <div class="hero-main">
-        <div class="hero-kicker">Bem-vindo à Vitrine Mix</div>
-        <h1>Encontre seus favoritos<br>com ofertas incríveis!</h1>
-        <p>Utilidades, decoração, tecnologia e muito mais para você.</p>
-      </div>
-      <div class="hero-side">
-        <div class="big">✨ Novidades</div>
-        <strong>Uma loja cheia de possibilidades</strong>
-        <span>Confira nossa seleção de produtos para deixar sua rotina mais prática e sua casa ainda mais bonita.</span>
-      </div>
+    <div class="container nav">
+      <div class="brand"><span class="brand-mark">S</span> Central de Suporte</div>
+      <div class="nav-note">Atendimento • Orientação • Acompanhamento</div>
     </div>
   </header>
 
   <main>
-    <section class="benefits" aria-label="Vantagens da loja">
-      <div class="benefit"><span class="ico">🏷️</span><div><strong>Ofertas especiais</strong><small>Preços para aproveitar</small></div></div>
-      <div class="benefit"><span class="ico">🛍️</span><div><strong>Grande variedade</strong><small>Produtos para todos</small></div></div>
-      <div class="benefit"><span class="ico">💎</span><div><strong>Estilo e qualidade</strong><small>Escolhas para seu dia</small></div></div>
-      <div class="benefit"><span class="ico">📦</span><div><strong>Novidades sempre</strong><small>Descubra algo novo</small></div></div>
-    </section>
-
-    <section>
-      <div class="section-head"><div><h2>Explore nossas categorias</h2><p>Uma seleção especial para facilitar suas escolhas</p></div><span class="section-tag">VITRINE MIX</span></div>
-      <div class="category-grid">
-        <div class="category"><span class="emoji">🍷</span><strong>Taças e copos</strong></div>
-        <div class="category"><span class="emoji">🍽️</span><strong>Pratos e louças</strong></div>
-        <div class="category"><span class="emoji">🍳</span><strong>Panelas e cozinha</strong></div>
-        <div class="category"><span class="emoji">🌀</span><strong>Eletrodomésticos</strong></div>
-        <div class="category"><span class="emoji">🎮</span><strong>Games e informática</strong></div>
-        <div class="category"><span class="emoji">📱</span><strong>Acessórios mobile</strong></div>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Atendimento e suporte</p>
+        <h1>Conte com um suporte claro e atencioso</h1>
+        <p class="lead">
+          Estamos prontos para receber sua solicitação, esclarecer dúvidas e orientar
+          você durante cada etapa do atendimento. Entre em contato para receber auxílio.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/5511983824285?text=Ol%C3%A1%2C%20preciso%20de%20suporte." target="_blank" rel="noopener noreferrer">Fale Conosco</a>
+          <a class="btn btn-outline" href="#como-funciona">Conheça o atendimento</a>
+        </div>
+        <div class="trust-line">Comunicação simples, orientação objetiva e acompanhamento da sua solicitação.</div>
       </div>
     </section>
 
-    <section>
-      <div class="section-head"><div><h2>Mais procurados</h2><p>Produtos que combinam praticidade, beleza e conforto</p></div><span class="section-tag">DESTAQUES</span></div>
-      <div class="products">
-        <article class="product"><div class="product-art"><span class="discount">-20%</span>🍷</div><div class="product-info"><p class="product-name">Jogo de taças de vidro — 6 peças</p><div class="price-line"><span class="price">R$ 79,90</span><span class="old-price">R$ 99,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Mais vendido</span></div></div></article>
-        <article class="product"><div class="product-art alt"><span class="discount">OFERTA</span>🥛</div><div class="product-info"><p class="product-name">Kit de copos modernos — 6 unidades</p><div class="price-line"><span class="price">R$ 39,90</span><span class="old-price">R$ 49,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Destaque</span></div></div></article>
-        <article class="product"><div class="product-art yellow">🍽️</div><div class="product-info"><p class="product-name">Aparelho de jantar decorado — 16 peças</p><div class="price-line"><span class="price">R$ 129,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Novidade</span></div></div></article>
-        <article class="product"><div class="product-art green"><span class="discount">-15%</span>🍳</div><div class="product-info"><p class="product-name">Jogo de panelas antiaderente — 5 peças</p><div class="price-line"><span class="price">R$ 189,90</span><span class="old-price">R$ 219,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Favorito</span></div></div></article>
-        <article class="product"><div class="product-art alt">🌀</div><div class="product-info"><p class="product-name">Ventilador de mesa compacto</p><div class="price-line"><span class="price">R$ 89,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Praticidade</span></div></div></article>
-        <article class="product"><div class="product-art"><span class="discount">-10%</span>🖥️</div><div class="product-info"><p class="product-name">Mesa gamer com design moderno</p><div class="price-line"><span class="price">R$ 349,90</span><span class="old-price">R$ 389,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Top escolha</span></div></div></article>
-        <article class="product"><div class="product-art alt">⌨️</div><div class="product-info"><p class="product-name">Teclado gamer com iluminação LED</p><div class="price-line"><span class="price">R$ 99,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Em alta</span></div></div></article>
-        <article class="product"><div class="product-art green">📱</div><div class="product-info"><p class="product-name">Capa protetora para celular</p><div class="price-line"><span class="price">R$ 24,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Essencial</span></div></div></article>
-        <article class="product"><div class="product-art yellow">🎧</div><div class="product-info"><p class="product-name">Fone de ouvido Bluetooth sem fio</p><div class="price-line"><span class="price">R$ 69,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Novidade</span></div></div></article>
-        <article class="product"><div class="product-art alt">⌚</div><div class="product-info"><p class="product-name">Relógio digital esportivo</p><div class="price-line"><span class="price">R$ 59,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Estilo</span></div></div></article>
-        <article class="product"><div class="product-art green">🥘</div><div class="product-info"><p class="product-name">Panela de pressão prática e resistente</p><div class="price-line"><span class="price">R$ 119,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Cozinha</span></div></div></article>
-        <article class="product"><div class="product-art">☕</div><div class="product-info"><p class="product-name">Canecas de cerâmica — conjunto com 4</p><div class="price-line"><span class="price">R$ 44,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Presenteável</span></div></div></article>
-        <article class="product"><div class="product-art yellow">🧺</div><div class="product-info"><p class="product-name">Cesto organizador multiuso</p><div class="price-line"><span class="price">R$ 34,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Organização</span></div></div></article>
-        <article class="product"><div class="product-art alt">💡</div><div class="product-info"><p class="product-name">Luminária LED de mesa</p><div class="price-line"><span class="price">R$ 49,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Decoração</span></div></div></article>
-        <article class="product"><div class="product-art green">🔌</div><div class="product-info"><p class="product-name">Carregador rápido USB para celular</p><div class="price-line"><span class="price">R$ 39,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Utilidade</span></div></div></article>
-        <article class="product"><div class="product-art">🛏️</div><div class="product-info"><p class="product-name">Jogo de cama casal macio</p><div class="price-line"><span class="price">R$ 89,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Conforto</span></div></div></article>
-        <article class="product"><div class="product-art alt">🔊</div><div class="product-info"><p class="product-name">Caixa de som portátil Bluetooth</p><div class="price-line"><span class="price">R$ 74,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Som e lazer</span></div></div></article>
-        <article class="product"><div class="product-art yellow">🥤</div><div class="product-info"><p class="product-name">Garrafa térmica inox — 500 ml</p><div class="price-line"><span class="price">R$ 54,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Dia a dia</span></div></div></article>
-        <article class="product"><div class="product-art green">🧹</div><div class="product-info"><p class="product-name">Kit de limpeza para casa</p><div class="price-line"><span class="price">R$ 42,90</span></div><div class="product-meta"><span class="rating">★★★★☆</span><span>Prático</span></div></div></article>
-        <article class="product"><div class="product-art">🎒</div><div class="product-info"><p class="product-name">Mochila casual para trabalho e estudo</p><div class="price-line"><span class="price">R$ 79,90</span></div><div class="product-meta"><span class="rating">★★★★★</span><span>Versátil</span></div></div></article>
+    <section class="content-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Nosso atendimento</p>
+          <h2>Suporte pensado para facilitar sua experiência</h2>
+          <p>Um canal de contato para você apresentar sua necessidade e receber as informações adequadas.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3>Esclarecimento de dúvidas</h3>
+            <p>Receba orientações sobre sua solicitação e entenda melhor as informações necessárias para dar continuidade ao atendimento.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">02</div>
+            <h3>Orientação e direcionamento</h3>
+            <p>Apresente o que você precisa. Nossa equipe poderá indicar os próximos passos de acordo com o assunto informado.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">03</div>
+            <h3>Acompanhamento</h3>
+            <p>Mantenha a comunicação pelo canal de atendimento para consultar informações e acompanhar o andamento da sua solicitação.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <div class="promo-band">
-      <div><strong>Deixe sua casa e sua rotina ainda melhores!</strong><span>Na Vitrine Mix você encontra variedade para todos os momentos.</span></div>
-      <div class="promo-icon">🛍️✨</div>
-    </div>
+    <section class="content-section soft-section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Como funciona</p>
+          <h2>Um processo simples em três etapas</h2>
+          <p>Entre em contato e informe o motivo da sua solicitação para que o atendimento possa ser direcionado.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">1</span>
+            <div><h3>Envie sua mensagem</h3><p>Conte brevemente o que aconteceu ou qual informação você deseja receber.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <div><h3>Receba orientação</h3><p>A equipe irá compreender sua necessidade e orientar sobre as informações e etapas aplicáveis.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <div><h3>Dê continuidade</h3><p>Siga as instruções recebidas e utilize o canal de contato caso precise de novos esclarecimentos.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Compromisso no atendimento</p>
+          <h2>Informação clara do início ao fim</h2>
+          <p>Um bom atendimento começa com escuta e comunicação objetiva. Por isso, buscamos compreender cada solicitação antes de indicar um direcionamento.</p>
+          <ul class="check-list">
+            <li>Canal direto para contato e envio de dúvidas</li>
+            <li>Orientações apresentadas de forma simples</li>
+            <li>Atendimento direcionado conforme a necessidade informada</li>
+            <li>Comunicação respeitosa e transparente</li>
+          </ul>
+        </div>
+        <aside class="support-panel">
+          <h3>Precisa de ajuda agora?</h3>
+          <p>Não é necessário preencher formulários. Clique no botão abaixo e envie uma mensagem com o assunto que deseja tratar.</p>
+          <a class="btn btn-primary" style="margin-top:20px" href="https://wa.me/5511983824285?text=Ol%C3%A1%2C%20gostaria%20de%20receber%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">Solicitar atendimento</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section soft-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2>Antes de entrar em contato</h2>
+          <p>Veja algumas orientações que podem ajudar a agilizar sua solicitação.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Como posso solicitar suporte?</summary>
+            <p>Clique em “Fale Conosco” ou no botão flutuante do WhatsApp e envie uma mensagem explicando o que você precisa.</p>
+          </details>
+          <details>
+            <summary>O que devo informar na primeira mensagem?</summary>
+            <p>Descreva brevemente sua dúvida ou necessidade. Se houver um protocolo ou referência relacionada ao atendimento, você poderá informá-la quando solicitado.</p>
+          </details>
+          <details>
+            <summary>Posso retornar para esclarecer outras dúvidas?</summary>
+            <p>Sim. Utilize o mesmo canal de contato para dar continuidade à conversa e fornecer informações adicionais sobre sua solicitação.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para receber uma resposta?</summary>
+            <p>O prazo pode variar conforme o volume e a complexidade das solicitações. Envie sua mensagem pelo canal de atendimento para receber as orientações disponíveis.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="final-cta">
+          <h2>Estamos à disposição para ajudar</h2>
+          <p>Entre em contato e explique como podemos orientar você. Nossa equipe receberá sua mensagem pelo canal de atendimento.</p>
+          <a class="btn" href="https://wa.me/5511983824285?text=Ol%C3%A1%2C%20preciso%20de%20atendimento." target="_blank" rel="noopener noreferrer">Fale com o suporte</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="footer-inner">
-      <div><div class="footer-brand">VITRINE MIX</div><p>Sua loja de variedades. Produtos para casa, cozinha, tecnologia, organização e muito mais.</p></div>
-      <div><h3>Contato</h3><p>Telefone / WhatsApp: <strong>(11) 92008-0727</strong></p><p>Entre em contato para consultar produtos e disponibilidade.</p></div>
-      <div><h3>Endereço</h3><p>Rua Esperantinópolis, 100</p><p>Será um prazer atender você!</p></div>
+    <div class="container footer-inner">
+      <span>© 2026 Central de Suporte. Todos os direitos reservados.</span>
+      <span>Canal de atendimento e orientação</span>
     </div>
-    <div class="copyright">© 2026 Vitrine Mix. Todos os direitos reservados.</div>
   </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5511983824285?text=Ol%C3%A1%2C%20preciso%20de%20suporte." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.02 3C8.86 3 3.04 8.75 3.04 15.82c0 2.26.6 4.47 1.75 6.4L3 29l7.02-1.83a13.1 13.1 0 0 0 6 1.44h.01c7.16 0 12.98-5.75 12.98-12.82 0-3.43-1.35-6.65-3.8-9.08A13 13 0 0 0 16.02 3zm0 23.44c-1.83 0-3.62-.49-5.18-1.42l-.37-.22-4.17 1.09 1.11-4.02-.24-.4a10.6 10.6 0 0 1-1.64-5.65c0-5.8 4.75-10.52 10.59-10.52 2.83 0 5.49 1.1 7.49 3.09a10.4 10.4 0 0 1 3.1 7.43c0 5.8-4.75 10.52-10.59 10.52zm5.81-7.88c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.49-2.57-1.55-.95-.82-1.59-1.83-1.78-2.15-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.72-.99-2.35-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.86.4-.3.32-1.12 1.09-1.12 2.65s1.15 3.07 1.31 3.28c.16.21 2.26 3.42 5.48 4.8.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.77 2.17-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
 </body>
 </html>
